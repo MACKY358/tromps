@@ -1,45 +1,62 @@
-import React, {useState} from 'react';
-import {ScrollView,Text, TextInput, Button} from 'react-native';
+import React, { useState } from 'react';
+import {
+  View,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  Button,
+} from 'react-native';
+import styles from './style';
+
+
 
 export default function Form() {
-  const[fullname, setFullname] = useState<string>('');   
-  const[email, setEmail] = useState<string>('');
-  const[message, setMessage] = useState<string>('');
+  const [fullname, setFullname] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [message, setMessage] = useState<string>('');
 
-  return(
-    <ScrollView contentContainerStyle={{padding:20}}>
-      <Text style={{fontSize:24, fontWeight:'bold', marginBottom:20}}>Full Name</Text>  
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.text}>Hello Expo!</Text>
+
+      <Pressable style={styles.button}>
+        <Text style={styles.buttonText}>Click Me</Text>
+      </Pressable>
+
+      <Text style={styles.label}>Full Name</Text>
       <TextInput
-        style={{height:40, borderColor:'gray', borderWidth:1, marginBottom:20, paddingLeft:10}}
+        style={styles.input}
         placeholder="Enter your full name"
         value={fullname}
-        onChangeText={text => setFullname(text)}
+        onChangeText={setFullname}
       />
-      <Text style={{fontSize:24, fontWeight:'bold', marginBottom:20}}>Email</Text>  
+
+      <Text style={styles.label}>Email</Text>
       <TextInput
-        style={{height:40, borderColor:'gray', borderWidth:1, marginBottom:20, paddingLeft:10}}
-        placeholder="Enter your Email"
+        style={styles.input}
+        placeholder="Enter your email"
         value={email}
-        onChangeText={text => setEmail(text)}
+        onChangeText={setEmail}
       />
-      <Text style={{fontSize:24, fontWeight:'bold', marginBottom:20}}>Message</Text>  
+
+      <Text style={styles.label}>Message</Text>
       <TextInput
-        style={{height:100, borderColor:'gray', borderWidth:1, marginBottom:20, paddingLeft:10, textAlignVertical:'top'}}
+        style={styles.textArea}
         placeholder="Enter your message"
         value={message}
-        onChangeText={text => setMessage(text)}
-        multiline={true}
-        />
+        onChangeText={setMessage}
+        multiline
+      />
+
       <Button
         title="Submit"
         onPress={() => {
-          // Handle form submission
           console.log('Full Name:', fullname);
           console.log('Email:', email);
           console.log('Message:', message);
         }}
-      />  
+      />
     </ScrollView>
-  )
-  
+  );
 }
